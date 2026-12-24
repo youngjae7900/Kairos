@@ -110,20 +110,6 @@
   .updated { font-size: 12px; color: var(--text-muted); }
   h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--primary); }
   .title-banner-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .fortune-banner {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 11px;
-    background: linear-gradient(135deg, #0D3B34 0%, #145348 100%);
-    color: #FAF7F2; border: 1.5px solid #D4AF37;
-    font-size: 12.5px; font-weight: 800; text-decoration: none;
-    box-shadow: 0 3px 10px rgba(13, 59, 52, 0.18);
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .fortune-banner:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(13, 59, 52, 0.24); }
-  .fortune-banner-tag {
-    font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
-    background: #D4AF37; color: #0B2B26;
-  }
   .sub { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 
   .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -852,26 +838,92 @@
     }
   }
   .top-ad-slim .tas-call { forced-color-adjust: none; -webkit-text-fill-color: #0B241E; }
-  /* 🔮 상단 AI 주역 주식운세 배너 (좌 썸네일 + 우 링크) */
-  .ai-fortune-banner {
-    display: flex; align-items: center; gap: 10px; min-width: 0;
-    margin: 8px 0 10px; padding: 8px 11px 8px 8px;
-    border-radius: 14px; text-decoration: none;
-    background: linear-gradient(135deg, #0A302B 0%, #0E423B 58%, #14544A 100%);
-    border: 1.5px solid #D4AF37; box-shadow: 0 4px 14px rgba(10, 48, 43, 0.18);
-    transition: transform .15s ease, box-shadow .15s ease;
+  /* ✝️ 상단 오늘의 성경 말씀 카드 (지혜·청지기·인내·감사 묵상) */
+  .bless-card {
+    position: relative; overflow: hidden; color-scheme: only dark;
+    margin: 10px 0 12px; padding: 15px 14px 13px; border-radius: 18px;
+    border: 1.5px solid rgba(212, 175, 55, 0.6);
+    background-color: #0B3A31;
+    background-image:
+      radial-gradient(120% 120% at 6% 0%, rgba(212, 175, 55, 0.22), transparent 56%),
+      radial-gradient(90% 90% at 100% 110%, rgba(224, 109, 90, 0.22), transparent 60%),
+      linear-gradient(150deg, #0B3A31 0%, #0E423B 48%, #07251F 100%);
+    box-shadow: 0 10px 26px rgba(10, 48, 43, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
-  .ai-fortune-banner:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(10, 48, 43, 0.26); }
-  .ai-fortune-banner:active { transform: scale(0.995); }
-  .afb-thumb { flex: 0 0 auto; display: block; width: 62px; height: 62px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.62); object-fit: cover; background: #0A302B; }
-  .afb-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .afb-title { font-size: 14.5px; font-weight: 900; color: #FFE28A; letter-spacing: -0.02em; line-height: 1.25; }
-  .afb-sub { font-size: 11.4px; font-weight: 700; color: #D5E9E2; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .afb-go { flex: 0 0 auto; font-size: 15px; font-weight: 900; color: #FFE28A; padding-left: 2px; }
-  @media (min-width: 560px) {
-    .afb-thumb { width: 68px; height: 68px; }
-    .afb-title { font-size: 15.5px; }
-    .afb-sub { font-size: 12.2px; }
+  .bless-card::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+    background: linear-gradient(90deg, #F3D878, #D4AF37 42%, #C85A53 78%, #F3D878); opacity: .9;
+  }
+  .bless-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 0 0 9px; }
+  .bless-badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 10.8px; font-weight: 900; letter-spacing: .01em;
+    color: #2A2306; background-color: #F4DC94; background-image: linear-gradient(145deg, #FCEFC4, #E0C05A 70%, #CBA63A);
+    border-radius: 999px; padding: 4px 10px; white-space: nowrap; max-width: 100%;
+  }
+  .bless-live { font-size: 10.1px; font-weight: 900; letter-spacing: .05em; color: #F1D79B; white-space: nowrap; }
+  .bless-main { min-width: 0; }
+  .bless-t { margin: 0 0 4px; font-size: 17.5px; font-weight: 900; letter-spacing: -.03em; line-height: 1.34; color: #fff; word-break: keep-all; }
+  .bless-t em { font-style: normal; color: #FFDE8A; }
+  .bless-s { margin: 0 0 10px; font-size: 11.6px; color: #CFE3D8; line-height: 1.58; word-break: keep-all; }
+  .bless-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0 0 9px; }
+  .bless-themes button {
+    font-family: inherit; font-size: 11.1px; font-weight: 900; letter-spacing: -.04em; line-height: 1.3;
+    padding: 8px 2px; border-radius: 10px; cursor: pointer; color-scheme: only dark;
+    border: 1.5px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .07); color: #E7F0EA;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .bless-themes button.on {
+    border-color: #E3C46A; background: linear-gradient(150deg, rgba(212, 175, 55, .42), rgba(212, 175, 55, .14)); color: #FFF6DA;
+  }
+  .bless-themes button:active { transform: translateY(1px); }
+  .bless-verse {
+    margin: 0; padding: 12px 13px 11px; border-radius: 13px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(212, 175, 55, .42);
+  }
+  .bless-verse blockquote {
+    margin: 0; font-size: 13.4px; line-height: 1.72; font-weight: 700; color: #FFF7E4; letter-spacing: -.015em;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .bless-verse figcaption { margin-top: 8px; font-size: 11.8px; font-weight: 900; color: #F1D79B; letter-spacing: .02em; }
+  .bless-verse figcaption::before { content: "— "; }
+  .bless-verse.draw { animation: blessFlash .72s ease; }
+  @keyframes blessFlash {
+    0% { box-shadow: 0 0 0 0 rgba(247, 226, 174, .55); }
+    45% { box-shadow: 0 0 0 4px rgba(247, 226, 174, .32); }
+    100% { box-shadow: 0 0 0 0 rgba(247, 226, 174, 0); }
+  }
+  .bless-foot { margin: 10px 0 0; }
+  .bless-btn {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: inherit; font-size: 13.4px; font-weight: 900; letter-spacing: -.02em; line-height: 1.3;
+    color: #2A2306; background-color: #F2D06B; background-image: linear-gradient(135deg, #FFE7A3, #DDBB4F 58%, #BE9729);
+    border: 0; border-radius: 11px; padding: 11px 12px; cursor: pointer; color-scheme: only dark;
+    box-shadow: 0 10px 20px -12px rgba(212, 175, 55, .85), inset 0 1px 0 rgba(255, 255, 255, .6);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .bless-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 24px -12px rgba(242, 208, 107, .95); }
+  .bless-btn:active { transform: translateY(1px); }
+  .bless-src { margin: 8px 0 0; text-align: center; font-size: 10px; font-weight: 700; color: #9DB8AE; line-height: 1.5; word-break: keep-all; }
+  @media (min-width: 760px) {
+    .bless-card {
+      display: grid; grid-template-columns: minmax(0, 1fr) 210px; grid-template-areas: "top top" "main foot" "src src";
+      gap: 4px 22px; align-items: center; padding: 16px 20px 13px;
+    }
+    .bless-top { grid-area: top; margin-bottom: 4px; }
+    .bless-badge { font-size: 11.2px; }
+    .bless-live { font-size: 10.4px; }
+    .bless-main { grid-area: main; }
+    .bless-t { font-size: 20px; }
+    .bless-s { font-size: 12.2px; }
+    .bless-themes button { font-size: 11.8px; padding: 9px 6px; }
+    .bless-verse blockquote { font-size: 14.4px; }
+    .bless-foot { grid-area: foot; margin: 0; }
+    .bless-btn { padding: 15px 10px; font-size: 14px; }
+    .bless-src { grid-area: src; margin-top: 2px; text-align: right; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bless-verse.draw { animation: none; }
+    .bless-btn, .bless-btn:hover, .bless-btn:active, .bless-themes button:active { transform: none; }
   }
   /* 데이터 기간은 작은 1줄 배지로만 */
   .badge-row .updated { font-size: 10.8px; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
@@ -1033,15 +1085,31 @@
     </div>
   </header>
 
-  <!-- 🔮 상단 AI 주역 주식운세 배너 -->
-  <a class="ai-fortune-banner" href="https://etf21-debug.github.io/-/stock-fortune/" target="_blank" rel="noopener">
-    <img class="afb-thumb" src="./ai_iching_thumb.jpg" alt="AI 주역 주식운세" width="62" height="62" loading="eager" decoding="async">
-    <span class="afb-body">
-      <span class="afb-title">🔮 AI 주역 주식운세</span>
-      <span class="afb-sub">내 사주에 맞는 종목·차트 보기</span>
-    </span>
-    <span class="afb-go" aria-hidden="true">→</span>
-  </a>
+  <!-- ✝️ 상단 오늘의 성경 말씀 카드 (지혜·청지기·인내·감사 묵상) -->
+  <section class="bless-card" id="blessing" aria-labelledby="blessTitle">
+    <div class="bless-top">
+      <span class="bless-badge">✝️ 오늘의 성경 말씀 · 지혜와 청지기 묵상</span>
+      <span class="bless-live" id="blessDay">오늘의 말씀</span>
+    </div>
+    <div class="bless-main">
+      <h2 class="bless-t" id="blessTitle">오늘의 말씀 한 구절로 <em>지혜와 청지기</em>의 마음을 채우세요</h2>
+      <p class="bless-s">주제를 고르고 <b>다른 말씀 보기</b>를 누르면 개역개정 말씀이 하나씩 나옵니다.</p>
+      <div class="bless-themes" role="group" aria-label="말씀 주제 선택">
+        <button type="button" class="on" data-theme="wisdom" aria-pressed="true" onclick="window.blessTheme('wisdom')">💡 지혜</button>
+        <button type="button" data-theme="steward" aria-pressed="false" onclick="window.blessTheme('steward')">🪙 청지기</button>
+        <button type="button" data-theme="patience" aria-pressed="false" onclick="window.blessTheme('patience')">⏳ 인내</button>
+        <button type="button" data-theme="thanks" aria-pressed="false" onclick="window.blessTheme('thanks')">🙏 감사</button>
+      </div>
+      <figure class="bless-verse" id="blessVerse" aria-live="polite">
+        <blockquote id="blessText">너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라</blockquote>
+        <figcaption id="blessRef">잠언 3:5~6</figcaption>
+      </figure>
+    </div>
+    <div class="bless-foot">
+      <button type="button" class="bless-btn" onclick="window.blessDraw()">📖 다른 말씀 보기</button>
+    </div>
+    <p class="bless-src">성경전서 개역개정판 © 대한성서공회</p>
+  </section>
 
   <nav class="quick-bar" aria-label="이 앱 활용 바로가기">
     <button type="button" class="qb" onclick="scrollToId('simSection')"><span class="qb-ico">📊</span><span>적립 시뮬레이션</span></button>
@@ -4625,6 +4693,97 @@ document.addEventListener("keydown", function (e) {
 });
 </script>
 
+<script>
+/* ── ✝️ 오늘의 성경 말씀 · 지혜와 청지기 묵상 (개역개정) ── */
+(function () {
+  var V = {
+    wisdom: [
+      { r: '잠언 3:5~6', t: '너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라' },
+      { r: '야고보서 1:5', t: '너희 중에 누구든지 지혜가 부족하거든 모든 사람에게 후히 주시고 꾸짖지 아니하시는 하나님께 구하라 그리하면 주시리라' },
+      { r: '잠언 16:3', t: '너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라' }
+    ],
+    steward: [
+      { r: '잠언 21:5', t: '부지런한 자의 경영은 풍부함에 이를 것이나 조급한 자는 궁핍함에 이를 따름이니라' },
+      { r: '누가복음 16:10', t: '지극히 작은 것에 충성된 자는 큰 것에도 충성되고 지극히 작은 것에 불의한 자는 큰 것에도 불의하니라' },
+      { r: '마태복음 25:21', t: '그 주인이 이르되 잘하였도다 착하고 충성된 종아 네가 적은 일에 충성하였으매 내가 많은 것을 네게 맡기리니 네 주인의 즐거움에 참여할지어다 하고' }
+    ],
+    patience: [
+      { r: '갈라디아서 6:9', t: '우리가 선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라' },
+      { r: '로마서 12:12', t: '소망 중에 즐거워하며 환난 중에 참으며 기도에 항상 힘쓰며' },
+      { r: '히브리서 10:36', t: '너희에게 인내가 필요함은 너희가 하나님의 뜻을 행한 후에 약속하신 것을 받기 위함이라' }
+    ],
+    thanks: [
+      { r: '빌립보서 4:6~7', t: '아무것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라' },
+      { r: '데살로니가전서 5:16~18', t: '항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라' },
+      { r: '시편 100:4', t: '감사함으로 그의 문에 들어가며 찬송함으로 그의 궁정에 들어가서 그에게 감사하며 그의 이름을 송축할지어다' }
+    ]
+  };
+  var ORDER = ['wisdom', 'steward', 'patience', 'thanks'];
+  var LABEL = { wisdom: '💡 지혜', steward: '🪙 청지기', patience: '⏳ 인내', thanks: '🙏 감사' };
+  var ALL = [];
+  var BASE = {};
+  ORDER.forEach(function (k) {
+    BASE[k] = ALL.length;
+    V[k].forEach(function (v) { ALL.push({ r: v.r, t: v.t, k: k }); });
+  });
+
+  var elText = document.getElementById('blessText');
+  var elRef = document.getElementById('blessRef');
+  var elVerse = document.getElementById('blessVerse');
+  var elDay = document.getElementById('blessDay');
+  var curIdx = 0;
+
+  function kst() {
+    var n = new Date();
+    return new Date(n.getTime() + (n.getTimezoneOffset() * 60000) + (9 * 3600000));
+  }
+  function dayIndex(d) { return Math.floor(d.getTime() / 86400000); }
+
+  function paint(v, flash) {
+    if (!elText || !elRef) return;
+    elText.textContent = v.t;
+    elRef.textContent = v.r;
+    if (flash && elVerse) {
+      elVerse.classList.remove('draw');
+      void elVerse.offsetWidth;
+      elVerse.classList.add('draw');
+    }
+  }
+  function markTheme(k) {
+    var btns = document.querySelectorAll('.bless-themes button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-theme') === k;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function show(idx, flash) {
+    curIdx = (idx + ALL.length) % ALL.length;
+    var v = ALL[curIdx];
+    markTheme(v.k);
+    paint(v, flash);
+  }
+
+  window.blessTheme = function (k) {
+    if (!V[k]) return;
+    var d = kst();
+    show(BASE[k] + (dayIndex(d) % V[k].length), false);
+    if (elDay) elDay.textContent = '오늘의 말씀 · ' + LABEL[k];
+  };
+
+  window.blessDraw = function () {
+    show(curIdx + 1, true);
+    if (elDay) elDay.textContent = '다른 말씀 · ' + LABEL[ALL[curIdx].k];
+  };
+
+  (function init() {
+    var d = kst();
+    var dow = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    if (elDay) elDay.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + dow + '요일';
+    show(dayIndex(d) % ALL.length, false);
+  })();
+})();
+</script>
 <script src="market-snapshot.js"></script>
 <script src="market-live.js?v=20261215"></script>
 </body>
